@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بوابة مدرسة شنهور الإعدادية الثانوية المشتركة</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f3f6fa;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --primary: #0f4c81;
+      --primary-dark: #093256;
+      --accent: #0d9488;
+      --danger: #b91c1c;
+      --success: #15803d;
+      --warning: #b45309;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+      --radius: 12px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+    }
+
+    .topbar {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 16px 20px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    }
+
+    .topbar-inner {
+      max-width: 1280px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+    }
+
+    .brand p {
+      font-size: 0.88rem;
+      opacity: 0.9;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 22px auto;
+      padding: 0 16px 48px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .card-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: var(--primary-dark);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 18px;
+    }
+
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 14px;
+    }
+
+    .stat-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+    }
+
+    .stat-box .label {
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .stat-box .value {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary);
+      margin-top: 4px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.95rem;
+      background: #fff;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 76, 129, 0.12);
+    }
+
+    textarea {
+      min-height: 95px;
+      resize: vertical;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 9px 16px;
+      border: none;
+      border-radius: 8px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: opacity 0.15s ease, transform 0.1s ease;
+    }
+
+    .btn:hover {
+      opacity: 0.92;
+    }
+
+    .btn:active {
+      transform: scale(0.99);
+    }
+
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-outline {
+      background: transparent;
+      color: var(--primary);
+      border: 1px solid var(--primary);
+    }
+    .btn-light {
+      background: rgba(255, 255, 255, 0.16);
+      color: #fff;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      margin-bottom: 18px;
+      border-bottom: 2px solid var(--border);
+    }
+
+    .tab-btn {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-bottom: none;
+      border-radius: 8px 8px 0 0;
+      padding: 10px 14px;
+      font-family: 'Cairo', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .section-panel {
+      display: none;
+    }
+
+    .section-panel.active {
+      display: block;
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 10px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+
+    th, td {
+      border: 1px solid var(--border);
+      padding: 9px 11px;
+      text-align: right;
+    }
+
+    th {
+      background: var(--surface-alt);
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+
+    .empty-msg {
+      text-align: center;
+      padding: 24px;
+      color: var(--muted);
+      background: var(--surface-alt);
+      border: 1px dashed var(--border);
+      border-radius: 8px;
+    }
+
+    .notice {
+      padding: 12px 14px;
+      border-radius: 8px;
+      font-size: 0.92rem;
+      margin-bottom: 14px;
+      display: none;
+    }
+
+    .notice.show { display: block; }
+    .notice.info { background: #e0f2fe; color: #075985; border: 1px solid #7dd3fc; }
+    .notice.ok { background: #dcfce7; color: #166534; border: 1px solid #86efac; }
+    .notice.err { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+
+    .announcement-item {
+      border-right: 4px solid var(--accent);
+      background: var(--surface-alt);
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin-bottom: 10px;
+    }
+
+    .announcement-item .meta {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .result-card {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      background: var(--surface-alt);
+      margin-top: 14px;
+    }
+
+    .hidden { display: none !important; }
+
+    @media print {
+      .topbar, .tabs, .no-print { display: none !important; }
+      body { background: #fff; }
+      .card { box-shadow: none; border: none; padding: 0; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1>مدرسة شنهور الإعدادية الثانوية المشتركة</h1>
+        <p>إدارة قوص التعليمية — مديرية التربية والتعليم بقنا | البوابة الإلكترونية الموحدة</p>
+      </div>
+      <div class="header-actions">
+        <span id="adminBadge" class="hidden" style="font-size:0.88rem; font-weight:700;"></span>
+        <button id="openLoginBtn" class="btn btn-light no-print">دخول الإدارة</button>
+        <button id="logoutBtn" class="btn btn-light hidden no-print">تسجيل الخروج</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="globalNotice" class="notice"></div>
+
+    <!-- بطاقة دخول الإدارة -->
+    <section id="loginCard" class="card hidden no-print">
+      <div class="card-title">
+        <span>تسجيل دخول مدير النظام</span>
+        <button type="button" id="closeLoginBtn" class="btn btn-outline">إغلاق</button>
+      </div>
+      <form id="loginForm">
+        <div class="grid-2">
+          <div>
+            <label for="adminEmail">البريد الإلكتروني للإدارة</label>
+            <input type="email" id="adminEmail" required placeholder="adahy4038@gmail.com" />
+          </div>
+          <div>
+            <label for="adminPassword">كلمة المرور</label>
+            <input type="password" id="adminPassword" required placeholder="••••••••" />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary">دخول</button>
+      </form>
+    </section>
+
+    <!-- بوابة الاستعلام الفردي للطالب والنتائج والإعلانات (متاحة للجمهور دون سرد بيانات الآخرين) -->
+    <div id="publicPortal">
+      <div class="grid-2">
+        <section class="card">
+          <div class="card-title">الاستعلام عن سجل ونتيجة الطالب</div>
+          <p style="font-size:0.9rem; color:var(--muted); margin-bottom:12px;">
+            أدخل رقم الجلوس ورمز التحقق الخاص بالطالب للاطلاع على بياناته ونتيجته الفردية فقط.
+          </p>
+          <form id="studentLookupForm">
+            <label for="lookupSeatNo">رقم الجلوس</label>
+            <input type="text" id="lookupSeatNo" required placeholder="مثال: 1001" />
+
+            <label for="lookupVerifyCode">رمز التحقق</label>
+            <input type="text" id="lookupVerifyCode" required placeholder="أدخل رمز التحقق الخاص بالطالب" />
+
+            <button type="submit" class="btn btn-primary">عرض السجل والنتيجة</button>
+          </form>
+          <div id="studentLookupResult"></div>
+        </section>
+
+        <section class="card">
+          <div class="card-title">إعلانات المدرسة وتنبيهاتها</div>
+          <div id="publicAnnouncementsList">
+            <div class="empty-msg">لا توجد إعلانات منشورة حالياً.</div>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <!-- الأقسام الثمانية للإدارة (تظهر عند تسجيل دخول المدير) -->
+    <div id="adminWorkspace" class="hidden">
+      <nav class="tabs no-print" aria-label="أقسام الإدارة">
+        <button class="tab-btn active" data-tab="dashboard">١. لوحة الإدارة</button>
+        <button class="tab-btn" data-tab="students">٢. شؤون الطلاب</button>
+        <button class="tab-btn" data-tab="schedules">٣. الجداول</button>
+        <button class="tab-btn" data-tab="attendance">٤. الحضور والغياب</button>
+        <button class="tab-btn" data-tab="grades">٥. النتائج</button>
+        <button class="tab-btn" data-tab="announcements">٦. الإعلانات</button>
+        <button class="tab-btn" data-tab="import">٧. استيراد البيانات</button>
+        <button class="tab-btn" data-tab="settings">٨. الإعدادات والنسخ الاحتياطي</button>
+      </nav>
+
+      <!-- ١. لوحة الإدارة -->
+      <section id="tab-dashboard" class="section-panel active">
+        <div class="card">
+          <div class="card-title">
+            <span>لوحة الإدارة — ملخص المدرسة</span>
+            <button type="button" class="btn btn-outline no-print" onclick="window.print()">طباعة التقرير</button>
+          </div>
+          <div class="grid-4">
+            <div class="stat-box">
+              <div class="label">إجمالي الطلاب المسجلين</div>
+              <div class="value" id="statStudentsCount">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="label">الجداول المضافة</div>
+              <div class="value" id="statSchedulesCount">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="label">سجلات الحضور والغياب</div>
+              <div class="value" id="statAttendanceCount">0</div>
+            </div>
+            <div class="stat-box">
+              <div class="label">الإعلانات النشطة</div>
+              <div class="value" id="statAnnouncementsCount">0</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ٢. شؤون الطلاب -->
+      <section id="tab-students" class="section-panel">
+        <div class="card">
+          <div class="card-title">إضافة أو تحديث بيانات طالب</div>
+          <form id="studentForm">
+            <div class="grid-2">
+              <div>
+                <label for="stSeatNo">رقم الجلوس (معرّف السجل)</label>
+                <input type="text" id="stSeatNo" required placeholder="مثال: 1001" />
+              </div>
+              <div>
+                <label for="stVerifyCode">رمز التحقق الخاص بالطالب</label>
+                <input type="text" id="stVerifyCode" required placeholder="مثال: SH-2026-01" />
+              </div>
+              <div>
+                <label for="stName">اسم الطالب رباعي</label>
+                <input type="text" id="stName" required placeholder="الاسم الكامل للطالب" />
+              </div>
+              <div>
+                <label for="stStageClass">المرحلة والصف / الفصل</label>
+                <input type="text" id="stStageClass" required placeholder="مثال: الأول الإعدادي - فصل 1/1" />
+              </div>
+              <div>
+                <label for="stNationalId">الرقم القومي أو كود الطالب</label>
+                <input type="text" id="stNationalId" placeholder="اختياري" />
+              </div>
+              <div>
+                <label for="stPhone">هاتف ولي الأمر</label>
+                <input type="text" id="stPhone" placeholder="اختياري" />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-primary">حفظ بيانات الطالب</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-title">سجل الطلاب</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>رقم الجلوس</th>
+                  <th>الاسم</th>
+                  <th>الصف / الفصل</th>
+                  <th>رمز التحقق</th>
+                  <th>إجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="studentsTableBody">
+                <tr><td colspan="5" class="empty-msg">لا توجد سجلات طلاب حالياً.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ٣. الجداول -->
+      <section id="tab-schedules" class="section-panel">
+        <div class="card">
+          <div class="card-title">إضافة جدول دراسي أو امتحانات</div>
+          <form id="scheduleForm">
+            <div class="grid-2">
+              <div>
+                <label for="schTitle">عنوان الجدول (فصل / مرحلة / امتحانات)</label>
+                <input type="text" id="schTitle" required placeholder="مثال: جدول الصف الأول الإعدادي - فصل 1" />
+              </div>
+              <div>
+                <label for="schDay">اليوم أو الفترة</label>
+                <input type="text" id="schDay" required placeholder="مثال: الأحد / الحصص 1 - 6" />
+              </div>
+            </div>
+            <label for="schDetails">تفاصيل الحصص أو المواد</label>
+            <textarea id="schDetails" required placeholder="اكتب تفاصيل الجدول..."></textarea>
+            <button type="submit" class="btn btn-primary">حفظ الجدول</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-title">الجداول المعتمدة</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>العنوان</th>
+                  <th>اليوم / الفترة</th>
+                  <th>التفاصيل</th>
+                  <th>إجراء</th>
+                </tr>
+              </thead>
+              <tbody id="schedulesTableBody">
+                <tr><td colspan="4" class="empty-msg">لا توجد جداول مسجلة حالياً.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ٤. الحضور والغياب -->
+      <section id="tab-attendance" class="section-panel">
+        <div class="card">
+          <div class="card-title">تسجيل حضور وغياب طالب</div>
+          <form id="attendanceForm">
+            <div class="grid-2">
+              <div>
+                <label for="attDate">التاريخ</label>
+                <input type="date" id="attDate" required />
+              </div>
+              <div>
+                <label for="attSeatNo">رقم الجلوس</label>
+                <input type="text" id="attSeatNo" required placeholder="رقم جلوس الطالب" />
+              </div>
+              <div>
+                <label for="attStudentName">اسم الطالب</label>
+                <input type="text" id="attStudentName" required placeholder="اسم الطالب" />
+              </div>
+              <div>
+                <label for="attStatus">الحالة</label>
+                <select id="attStatus">
+                  <option value="حاضر">حاضر</option>
+                  <option value="غائب بعذر">غائب بعذر</option>
+                  <option value="غائب بدون عذر">غائب بدون عذر</option>
+                  <option value="متأخر">متأخر</option>
+                </select>
+              </div>
+            </div>
+            <label for="attNotes">ملاحظات</label>
+            <input type="text" id="attNotes" placeholder="ملاحظات إضافية (اختياري)" />
+            <button type="submit" class="btn btn-primary">تسجيل الحالة</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-title">سجل الحضور والغياب</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>التاريخ</th>
+                  <th>رقم الجلوس</th>
+                  <th>الاسم</th>
+                  <th>الحالة</th>
+                  <th>ملاحظات</th>
+                  <th>إجراء</th>
+                </tr>
+              </thead>
+              <tbody id="attendanceTableBody">
+                <tr><td colspan="6" class="empty-msg">لا توجد سجلات حضور وغياب حالياً.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ٥. النتائج -->
+      <section id="tab-grades" class="section-panel">
+        <div class="card">
+          <div class="card-title">إدخال أو تحديث نتيجة طالب</div>
+          <form id="gradeForm">
+            <div class="grid-2">
+              <div>
+                <label for="grSeatNo">رقم الجلوس (يجب أن يطابق سجل الطالب)</label>
+                <input type="text" id="grSeatNo" required placeholder="مثال: 1001" />
+              </div>
+              <div>
+                <label for="grTerm">الفصل الدراسي / التقييم</label>
+                <input type="text" id="grTerm" required placeholder="مثال: الترم الأول 2026/2027" />
+              </div>
+              <div>
+                <label for="grTotal">المجموع الكلي / التقدير العام</label>
+                <input type="text" id="grTotal" required placeholder="مثال: 265 / 280 - ممتاز" />
+              </div>
+              <div>
+                <label for="grSubjects">تفاصيل المواد والدرجات</label>
+                <input type="text" id="grSubjects" required placeholder="مثال: عربي 75، رياضة 58، إنجليزي 56..." />
+              </div>
+            </div>
+            <button type="submit" class="btn btn-accent">حفظ النتيجة</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-title">النتائج المسجلة</div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>رقم الجلوس</th>
+                  <th>الفصل الدراسي</th>
+                  <th>المجموع / التقدير</th>
+                  <th>تفاصيل المواد</th>
+                  <th>إجراء</th>
+                </tr>
+              </thead>
+              <tbody id="gradesTableBody">
+                <tr><td colspan="5" class="empty-msg">لا توجد نتائج مسجلة حالياً.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ٦. الإعلانات -->
+      <section id="tab-announcements" class="section-panel">
+        <div class="card">
+          <div class="card-title">نشر إعلان جديد</div>
+          <form id="announcementForm">
+            <label for="annTitle">عنوان الإعلان</label>
+            <input type="text" id="annTitle" required placeholder="عنوان التنبيه أو الإعلان المدرسي" />
+            <label for="annBody">نص الإعلان</label>
+            <textarea id="annBody" required placeholder="اكتب نص الإعلان بوضوح..."></textarea>
+            <button type="submit" class="btn btn-primary">نشر الإعلان</button>
+          </form>
+        </div>
+
+        <div class="card">
+          <div class="card-title">الإعلانات الحالية</div>
+          <div id="adminAnnouncementsList">
+            <div class="empty-msg">لا توجد إعلانات مسجلة حالياً.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ٧. استيراد البيانات -->
+      <section id="tab-import" class="section-panel">
+        <div class="card">
+          <div class="card-title">استيراد بيانات الطلاب والنتائج دفعة واحدة (JSON)</div>
+          <p style="font-size:0.9rem; color:var(--muted); margin-bottom:12px;">
+            الصق مصفوفة JSON تحتوي على كائنات الطلاب، مثل:
+            <code>[{"seatNo":"1001","verifyCode":"SH1001","name":"الاسم","stageClass":"الأول الإعدادي","total":"ممتاز","subjects":"..."}]</code>
+          </p>
+          <form id="importForm">
+            <label for="importJsonInput">بيانات JSON</label>
+            <textarea id="importJsonInput" required placeholder='[{"seatNo":"1001","verifyCode":"1234","name":"اسم الطالب","stageClass":"الصف الأول الإعدادي"}]'></textarea>
+            <button type="submit" class="btn btn-accent">استيراد وحفظ في قاعدة البيانات</button>
+          </form>
+        </div>
+      </section>
+
+      <!-- ٨. الإعدادات والنسخ الاحتياطي -->
+      <section id="tab-settings" class="section-panel">
+        <div class="card">
+          <div class="card-title">الإعدادات والنسخ الاحتياطي</div>
+          <p style="font-size:0.92rem; color:var(--muted); margin-bottom:14px;">
+            تصدير نسخة احتياطية كاملة من سجلات الطلاب، الجداول، الحضور والغياب، النتائج، والإعلانات بصيغة JSON.
+          </p>
+          <button type="button" id="exportBackupBtn" class="btn btn-primary">تحميل نسخة احتياطية (JSON)</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      setDoc,
+      addDoc,
+      getDoc,
+      getDocs,
+      deleteDoc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    // ضع إعدادات مشروع Firebase الخاص بك هنا عند الحاجة
+    const firebaseConfig = {const firebaseConfig = {
+  apiKey: "AIzaSyAafHVwUYWScbyr_DGHlPbh0nhZFy9oSMM",
+  authDomain: "shenhour-school.firebaseapp.com",
+  projectId: "shenhour-school",
+  storageBucket: "shenhour-school.firebasestorage.app",
+  messagingSenderId: "973014716924",
+  appId: "1:973014716924:web:d55f3dacb221473ffd6279",
+  measurementId: "G-GNE02B9ZCH"
+};
+const firebaseConfig = {
+  apiKey: "AIzaSyAafHVwUYWScbyr_DGHlPbh0nhZFy9oSMM",
+  authDomain: "shenhour-school.firebaseapp.com",
+  projectId: "shenhour-school",
+  storageBucket: "shenhour-school.firebasestorage.app",
+  messagingSenderId: "973014716924",
+  appId: "1:973014716924:web:d55f3dacb221473ffd6279",
+  measurementId: "G-GNE02B9ZCH"
+};    
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+
+    const noticeEl = document.getElementById("globalNotice");
+    function showNotice(msg, type = "info") {
+      noticeEl.textContent = msg;
+      noticeEl.className = `notice show ${type}`;
+    }
+
+    function escapeHtml(str = "") {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;")
+        .replaceAll("'", "&#39;");
+    }
+
+    // تبديل التبويبات الثمانية
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach((b) => b.classList.remove("active"));
+        document.querySelectorAll(".section-panel").forEach((p) => p.classList.remove("active"));
+        btn.classList.add("active");
+        document.getElementById(`tab-${btn.dataset.tab}`).classList.add("active");
+      });
+    });
+
+    // نافذة تسجيل الدخول
+    const loginCard = document.getElementById("loginCard");
+    document.getElementById("openLoginBtn").addEventListener("click", () => loginCard.classList.remove("hidden"));
+    document.getElementById("closeLoginBtn").addEventListener("click", () => loginCard.classList.add("hidden"));
+
+    document.getElementById("loginForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const email = document.getElementById("adminEmail").value.trim();
+      const pass = document.getElementById("adminPassword").value;
+      try {
+        await signInWithEmailAndPassword(auth, email, pass);
+        loginCard.classList.add("hidden");
+        showNotice("تم تسجيل دخول الإدارة بنجاح.", "ok");
+      } catch (err) {
+        showNotice("تعذر تسجيل الدخول. تأكد من البريد الإلكتروني وكلمة المرور.", "err");
+      }
+    });
+
+    document.getElementById("logoutBtn").addEventListener("click", async () => {
+      await signOut(auth);
+      showNotice("تم تسجيل الخروج.", "info");
+    });
+
+    // تحميل الإعلانات العامة
+    async function loadPublicAnnouncements() {
+      const container = document.getElementById("publicAnnouncementsList");
+      try {
+        const snap = await getDocs(collection(db, "announcements"));
+        if (snap.empty) {
+          container.innerHTML = `<div class="empty-msg">لا توجد إعلانات منشورة حالياً.</div>`;
+          return 0;
+        }
+        const items = [];
+        snap.forEach((d) => items.push({ id: d.id, ...d.data() }));
+        container.innerHTML = items
+          .map(
+            (a) => `
+          <div class="announcement-item">
+            <strong>${escapeHtml(a.title || "")}</strong>
+            <p style="margin-top:4px; font-size:0.92rem;">${escapeHtml(a.body || "")}</p>
+            <div class="meta">${escapeHtml(a.dateText || "")}</div>
+          </div>`
+          )
+          .join("");
+        return items.length;
+      } catch {
+        container.innerHTML = `<div class="empty-msg">تعذر تحميل الإعلانات.</div>`;
+        return 0;
+      }
+    }
+
+    // استعلام الطالب الفردي (عبر رقم الجلوس ورمز التحقق فقط)
+    document.getElementById("studentLookupForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const seatNo = document.getElementById("lookupSeatNo").value.trim();
+      const verifyCode = document.getElementById("lookupVerifyCode").value.trim();
+      const out = document.getElementById("studentLookupResult");
+      out.innerHTML = "";
+
+      if (!seatNo || !verifyCode) return;
+
+      try {
+        const stSnap = await getDoc(doc(db, "students", seatNo));
+        if (!stSnap.exists()) {
+          out.innerHTML = `<div class="notice show err" style="margin-top:12px;">لم يتم العثور على سجل مطابق لرقم الجلوس أو رمز التحقق.</div>`;
+          return;
+        }
+        const stData = stSnap.data();
+        if (String(stData.verifyCode || "").trim() !== verifyCode) {
+          out.innerHTML = `<div class="notice show err" style="margin-top:12px;">لم يتم العثور على سجل مطابق لرقم الجلوس أو رمز التحقق.</div>`;
+          return;
+        }
+
+        let gradeHtml = `<p style="color:var(--muted); margin-top:8px;">لم يتم نشر نتيجة مسجلة لهذا الطالب بعد.</p>`;
+        if (stData.term || stData.total || stData.subjects) {
+          gradeHtml = `
+            <hr style="margin:12px 0; border:none; border-top:1px solid var(--border);" />
+            <p><strong>الفصل الدراسي:</strong> ${escapeHtml(stData.term || "-")}</p>
+            <p><strong>المجموع / التقدير:</strong> ${escapeHtml(stData.total || "-")}</p>
+            <p><strong>تفاصيل المواد:</strong> ${escapeHtml(stData.subjects || "-")}</p>
+          `;
+        }
+
+        out.innerHTML = `
+          <div class="result-card">
+            <p><strong>اسم الطالب:</strong> ${escapeHtml(stData.name || "-")}</p>
+            <p><strong>رقم الجلوس:</strong> ${escapeHtml(seatNo)}</p>
+            <p><strong>الصف / الفصل:</strong> ${escapeHtml(stData.stageClass || "-")}</p>
+            ${gradeHtml}
+          </div>
+        `;
+      } catch {
+        out.innerHTML = `<div class="notice show err" style="margin-top:12px;">تعذر إتمام الاستعلام حالياً.</div>`;
+      }
+    });
+
+    // تحميل بيانات لوحة الإدارة
+    async function refreshAdminData() {
+      const [stSnap, schSnap, attSnap, annSnap] = await Promise.all([
+        getDocs(collection(db, "students")),
+        getDocs(collection(db, "schedules")),
+        getDocs(collection(db, "attendance")),
+        getDocs(collection(db, "announcements"))
+      ]);
+
+      document.getElementById("statStudentsCount").textContent = stSnap.size;
+      document.getElementById("statSchedulesCount").textContent = schSnap.size;
+      document.getElementById("statAttendanceCount").textContent = attSnap.size;
+      document.getElementById("statAnnouncementsCount").textContent = annSnap.size;
+
+      // الطلاب والنتائج
+      const students = [];
+      stSnap.forEach((d) => students.push({ id: d.id, ...d.data() }));
+
+      const stBody = document.getElementById("studentsTableBody");
+      stBody.innerHTML = students.length
+        ? students
+            .map(
+              (s) => `
+          <tr>
+            <td>${escapeHtml(s.id)}</td>
+            <td>${escapeHtml(s.name || "")}</td>
+            <td>${escapeHtml(s.stageClass || "")}</td>
+            <td>${escapeHtml(s.verifyCode || "")}</td>
+            <td>
+              <button class="btn btn-danger" style="padding:5px 10px; font-size:0.8rem;" onclick="window.deleteDocItem('students','${escapeHtml(s.id)}')">حذف</button>
+            </td>
+          </tr>`
+            )
+            .join("")
+        : `<tr><td colspan="5" class="empty-msg">لا توجد سجلات طلاب حالياً.</td></tr>`;
+
+      const grBody = document.getElementById("gradesTableBody");
+      const graded = students.filter((s) => s.term || s.total || s.subjects);
+      grBody.innerHTML = graded.length
+        ? graded
+            .map(
+              (s) => `
+          <tr>
+            <td>${escapeHtml(s.id)}</td>
+            <td>${escapeHtml(s.term || "")}</td>
+            <td>${escapeHtml(s.total || "")}</td>
+            <td>${escapeHtml(s.subjects || "")}</td>
+            <td>
+              <button class="btn btn-outline" style="padding:5px 10px; font-size:0.8rem;" onclick="window.clearStudentGrade('${escapeHtml(s.id)}')">مسح النتيجة</button>
+            </td>
+          </tr>`
+            )
+            .join("")
+        : `<tr><td colspan="5" class="empty-msg">لا توجد نتائج مسجلة حالياً.</td></tr>`;
+
+      // الجداول
+      const schedules = [];
+      schSnap.forEach((d) => schedules.push({ id: d.id, ...d.data() }));
+      const schBody = document.getElementById("schedulesTableBody");
+      schBody.innerHTML = schedules.length
+        ? schedules
+            .map(
+              (sc) => `
+          <tr>
+            <td>${escapeHtml(sc.title || "")}</td>
+            <td>${escapeHtml(sc.day || "")}</td>
+            <td>${escapeHtml(sc.details || "")}</td>
+            <td><button class="btn btn-danger" style="padding:5px 10px; font-size:0.8rem;" onclick="window.deleteDocItem('schedules','${escapeHtml(sc.id)}')">حذف</button></td>
+          </tr>`
+            )
+            .join("")
+        : `<tr><td colspan="4" class="empty-msg">لا توجد جداول مسجلة حالياً.</td></tr>`;
+
+      // الحضور والغياب
+      const attendance = [];
+      attSnap.forEach((d) => attendance.push({ id: d.id, ...d.data() }));
+      const attBody = document.getElementById("attendanceTableBody");
+      attBody.innerHTML = attendance.length
+        ? attendance
+            .map(
+              (a) => `
+          <tr>
+            <td>${escapeHtml(a.date || "")}</td>
+            <td>${escapeHtml(a.seatNo || "")}</td>
+            <td>${escapeHtml(a.studentName || "")}</td>
+            <td>${escapeHtml(a.status || "")}</td>
+            <td>${escapeHtml(a.notes || "")}</td>
+            <td><button class="btn btn-danger" style="padding:5px 10px; font-size:0.8rem;" onclick="window.deleteDocItem('attendance','${escapeHtml(a.id)}')">حذف</button></td>
+          </tr>`
+            )
+            .join("")
+        : `<tr><td colspan="6" class="empty-msg">لا توجد سجلات حضور وغياب حالياً.</td></tr>`;
+
+      // الإعلانات في لوحة الإدارة
+      const announcements = [];
+      annSnap.forEach((d) => announcements.push({ id: d.id, ...d.data() }));
+      const annAdminList = document.getElementById("adminAnnouncementsList");
+      annAdminList.innerHTML = announcements.length
+        ? announcements
+            .map(
+              (an) => `
+          <div class="announcement-item" style="display:flex; justify-content:space-between; align-items:center; gap:10px;">
+            <div>
+              <strong>${escapeHtml(an.title || "")}</strong>
+              <p style="font-size:0.9rem;">${escapeHtml(an.body || "")}</p>
+            </div>
+            <button class="btn btn-danger" style="padding:5px 10px; font-size:0.8rem;" onclick="window.deleteDocItem('announcements','${escapeHtml(an.id)}')">حذف</button>
+          </div>`
+            )
+            .join("")
+        : `<div class="empty-msg">لا توجد إعلانات مسجلة حالياً.</div>`;
+    }
+
+    window.deleteDocItem = async (colName, docId) => {
+      await deleteDoc(doc(db, colName, docId));
+      showNotice("تم حذف السجل بنجاح.", "ok");
+      await refreshAdminData();
+      await loadPublicAnnouncements();
+    };
+
+    window.clearStudentGrade = async (seatNo) => {
+      await setDoc(doc(db, "students", seatNo), { term: "", total: "", subjects: "" }, { merge: true });
+      showNotice("تم مسح نتيجة الطالب.", "ok");
+      await refreshAdminData();
+    };
+
+    // نماذج الإضافة
+    document.getElementById("studentForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const seatNo = document.getElementById("stSeatNo").value.trim();
+      await setDoc(
+        doc(db, "students", seatNo),
+        {
+          seatNo,
+          verifyCode: document.getElementById("stVerifyCode").value.trim(),
+          name: document.getElementById("stName").value.trim(),
+          stageClass: document.getElementById("stStageClass").value.trim(),
+          nationalId: document.getElementById("stNationalId").value.trim(),
+          phone: document.getElementById("stPhone").value.trim(),
+          updatedAt: serverTimestamp()
+        },
+        { merge: true }
+      );
+      e.target.reset();
+      showNotice("تم حفظ بيانات الطالب.", "ok");
+      await refreshAdminData();
+    });
+
+    document.getElementById("scheduleForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      await addDoc(collection(db, "schedules"), {
+        title: document.getElementById("schTitle").value.trim(),
+        day: document.getElementById("schDay").value.trim(),
+        details: document.getElementById("schDetails").value.trim(),
+        createdAt: serverTimestamp()
+      });
+      e.target.reset();
+      showNotice("تم حفظ الجدول.", "ok");
+      await refreshAdminData();
+    });
+
+    document.getElementById("attendanceForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      await addDoc(collection(db, "attendance"), {
+        date: document.getElementById("attDate").value,
+        seatNo: document.getElementById("attSeatNo").value.trim(),
+        studentName: document.getElementById("attStudentName").value.trim(),
+        status: document.getElementById("attStatus").value,
+        notes: document.getElementById("attNotes").value.trim(),
+        createdAt: serverTimestamp()
+      });
+      e.target.reset();
+      showNotice("تم تسجيل الحضور والغياب.", "ok");
+      await refreshAdminData();
+    });
+
+    document.getElementById("gradeForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const seatNo = document.getElementById("grSeatNo").value.trim();
+      await setDoc(
+        doc(db, "students", seatNo),
+        {
+          seatNo,
+          term: document.getElementById("grTerm").value.trim(),
+          total: document.getElementById("grTotal").value.trim(),
+          subjects: document.getElementById("grSubjects").value.trim(),
+          gradeUpdatedAt: serverTimestamp()
+        },
+        { merge: true }
+      );
+      e.target.reset();
+      showNotice("تم حفظ نتيجة الطالب.", "ok");
+      await refreshAdminData();
+    });
+
+    document.getElementById("announcementForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      await addDoc(collection(db, "announcements"), {
+        title: document.getElementById("annTitle").value.trim(),
+        body: document.getElementById("annBody").value.trim(),
+        dateText: new Date().toLocaleDateString("ar-EG"),
+        createdAt: serverTimestamp()
+      });
+      e.target.reset();
+      showNotice("تم نشر الإعلان.", "ok");
+      await refreshAdminData();
+      await loadPublicAnnouncements();
+    });
+
+    document.getElementById("importForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      try {
+        const list = JSON.parse(document.getElementById("importJsonInput").value.trim());
+        if (!Array.isArray(list) || !list.length) {
+          showNotice("يرجى إدخال مصفوفة JSON صالحة.", "err");
+          return;
+        }
+        for (const item of list) {
+          if (!item.seatNo) continue;
+          const sid = String(item.seatNo).trim();
+          await setDoc(
+            doc(db, "students", sid),
+            {
+              seatNo: sid,
+              verifyCode: String(item.verifyCode || "").trim(),
+              name: String(item.name || "").trim(),
+              stageClass: String(item.stageClass || "").trim(),
+              term: String(item.term || "").trim(),
+              total: String(item.total || "").trim(),
+              subjects: String(item.subjects || "").trim(),
+              updatedAt: serverTimestamp()
+            },
+            { merge: true }
+          );
+        }
+        e.target.reset();
+        showNotice("تم استيراد البيانات بنجاح.", "ok");
+        await refreshAdminData();
+      } catch {
+        showNotice("صيغة JSON غير صحيحة. راجع البيانات وحاول مجدداً.", "err");
+      }
+    });
+
+    document.getElementById("exportBackupBtn").addEventListener("click", async () => {
+      const [stSnap, schSnap, attSnap, annSnap] = await Promise.all([
+        getDocs(collection(db, "students")),
+        getDocs(collection(db, "schedules")),
+        getDocs(collection(db, "attendance")),
+        getDocs(collection(db, "announcements"))
+      ]);
+      const dump = {
+        exportedAt: new Date().toISOString(),
+        students: stSnap.docs.map((d) => ({ id: d.id, ...d.data() })),
+        schedules: schSnap.docs.map((d) => ({ id: d.id, ...d.data() })),
+        attendance: attSnap.docs.map((d) => ({ id: d.id, ...d.data() })),
+        announcements: annSnap.docs.map((d) => ({ id: d.id, ...d.data() }))
+      };
+      const blob = new Blob([JSON.stringify(dump, null, 2)], { type: "application/json" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "shenhour-school-backup.json";
+      a.click();
+      URL.revokeObjectURL(url);
+      showNotice("تم تحميل النسخة الاحتياطية.", "ok");
+    });
+
+    onAuthStateChanged(auth, async (user) => {
+      const badge = document.getElementById("adminBadge");
+      const openLoginBtn = document.getElementById("openLoginBtn");
+      const logoutBtn = document.getElementById("logoutBtn");
+      const workspace = document.getElementById("adminWorkspace");
+
+      if (user) {
+        badge.textContent = `المدير: ${user.email}`;
+        badge.classList.remove("hidden");
+        openLoginBtn.classList.add("hidden");
+        logoutBtn.classList.remove("hidden");
+        workspace.classList.remove("hidden");
+        await refreshAdminData();
+      } else {
+        badge.classList.add("hidden");
+        openLoginBtn.classList.remove("hidden");
+        logoutBtn.classList.add("hidden");
+        workspace.classList.add("hidden");
+      }
+      await loadPublicAnnouncements();
+    });
+  </script>
+</body>
+</html>
